@@ -1,0 +1,7 @@
+#!/bin/sh
+# Builds TRMNL.pdx from Source/.
+set -e
+cd "$(dirname "$0")/.."
+SDK="${PLAYDATE_SDK_PATH:-$HOME/Developer/PlaydateSDK}"
+"$SDK/bin/pdc" -sdkpath "$SDK" Source TRMNL.pdx
+echo "built TRMNL.pdx"

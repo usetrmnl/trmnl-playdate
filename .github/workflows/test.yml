@@ -1,0 +1,16 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y lua5.4
+      - name: Syntax check
+        run: for f in Source/*.lua test/*.lua; do luac5.4 -p "$f"; done
+      - name: Decode fixtures
+        run: for f in test/fixtures/*.png; do lua5.4 test/test_decode.lua "$f"; done

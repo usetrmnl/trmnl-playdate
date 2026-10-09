@@ -1,0 +1,7 @@
+# Build output (bin/build, bin/zip); release zips go on GitHub Releases.
+TRMNL.pdx/
+dist/
+
+.DS_Store
+__pycache__/
+*.pbm

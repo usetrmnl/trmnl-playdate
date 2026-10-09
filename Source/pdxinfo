@@ -1,0 +1,7 @@
+name=TRMNL
+author=TRMNL
+description=Shows your TRMNL dashboard on the Playdate.
+bundleID=com.trmnl.playdate
+version=0.1.0
+buildNumber=1
+imagePath=launcher

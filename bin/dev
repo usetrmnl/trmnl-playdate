@@ -1,0 +1,7 @@
+#!/bin/sh
+# Builds TRMNL.pdx and opens it in the Playdate Simulator.
+set -e
+cd "$(dirname "$0")/.."
+SDK="${PLAYDATE_SDK_PATH:-$HOME/Developer/PlaydateSDK}"
+bin/build
+open -a "$SDK/bin/Playdate Simulator.app" TRMNL.pdx

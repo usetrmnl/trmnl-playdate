@@ -1,0 +1,56 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+env:
+  PLAYDATE_SDK_VERSION: "3.1.2"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check tag matches pdxinfo version
+        run: |
+          VERSION="$(sed -n 's/^version=//p' Source/pdxinfo)"
+          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version=$VERSION in Source/pdxinfo"
+            exit 1
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Install Playdate SDK
+        run: |
+          curl -fsSL "https://download.panic.com/playdate_sdk/Linux/PlaydateSDK-${PLAYDATE_SDK_VERSION}.tar.gz" | tar xz -C "$RUNNER_TEMP"
+          echo "PLAYDATE_SDK_PATH=$RUNNER_TEMP/PlaydateSDK-${PLAYDATE_SDK_VERSION}" >> "$GITHUB_ENV"
+
+      - name: Build
+        run: bin/zip
+
+      - name: Release notes from CHANGELOG.md
+        run: |
+          # The "## <version>" section, up to the next heading.
+          awk -v v="$VERSION" '
+            $0 == "## " v { found = 1; next }
+            found && /^## / { exit }
+            found { print }
+          ' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          if [ ! -s "$RUNNER_TEMP/notes.md" ]; then
+            echo "::warning::No '## $VERSION' section in CHANGELOG.md"
+            echo "TRMNL for Playdate $VERSION" > "$RUNNER_TEMP/notes.md"
+          fi
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "dist/TRMNL-${VERSION}.pdx.zip" \
+            --title "TRMNL for Playdate $VERSION" \
+            --notes-file "$RUNNER_TEMP/notes.md"

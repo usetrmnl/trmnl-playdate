@@ -1,0 +1,11 @@
+#!/bin/sh
+# Builds TRMNL.pdx and zips it for sideloading (dist/TRMNL-<version>.pdx.zip).
+set -e
+cd "$(dirname "$0")/.."
+bin/build
+VERSION="$(sed -n 's/^version=//p' Source/pdxinfo)"
+OUT="dist/TRMNL-${VERSION:-dev}.pdx.zip"
+mkdir -p dist
+rm -f "$OUT"
+zip -qr "$OUT" TRMNL.pdx -x '*.DS_Store'
+echo "wrote $OUT"
