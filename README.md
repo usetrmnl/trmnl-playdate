@@ -24,8 +24,10 @@ hardware) and saved on the device.
 1. Make sure your account has a BYOD license (see <https://trmnl.com/byod>).
 2. On [trmnl.com](https://trmnl.com), open **Device Settings → Developer Perks** and
    add the MAC address shown on the Playdate.
-3. The Playdate checks again every 30 seconds, or press **A** to check now.
-4. When the device is on your account, your screen appears.
+3. Under **Device Settings → Device Model**, choose **Playdate** so screens are
+   rendered at the Playdate's 400x240 size.
+4. The Playdate checks again every 30 seconds, or press **A** to check now.
+5. When the device is on your account, your screen appears.
 
 Until setup succeeds, the app keeps retrying in the background. The reason for each
 failure is printed to the Simulator console.

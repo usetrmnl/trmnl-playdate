@@ -46,6 +46,27 @@ jobs:
             echo "::warning::No '## $VERSION' section in CHANGELOG.md"
             echo "TRMNL for Playdate $VERSION" > "$RUNNER_TEMP/notes.md"
           fi
+          # Install and setup directions, kept in line with the README.
+          cat >> "$RUNNER_TEMP/notes.md" <<EOF
+
+          ## Install
+
+          1. Download \`TRMNL-${VERSION}.pdx.zip\` below.
+          2. Sideload it at <https://play.date/account/sideload/>, then on the Playdate go to
+             **Settings → Games** and download it. (Or unzip it and copy \`TRMNL.pdx\` to the
+             \`Games\` folder with the Playdate in data disk mode.)
+          3. Launch it and allow network access when the Playdate asks.
+
+          ## Set up
+
+          1. Your TRMNL account needs a BYOD license. See <https://trmnl.com/byod> to get one.
+          2. The app shows a MAC address on first launch. On [trmnl.com](https://trmnl.com),
+             open **Device Settings → Developer Perks** and add that MAC address.
+          3. Under **Device Settings → Device Model**, choose **Playdate** so screens are
+             rendered at the Playdate's 400x240 size.
+          4. The Playdate checks again every 30 seconds, or press **A** to check now. Your
+             screen appears once the device is on your account.
+          EOF
 
       - name: Create GitHub release
         env:
